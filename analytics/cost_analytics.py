@@ -1,5 +1,8 @@
 
 from pipeline.db import get_connection
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 def execute_query(query, params=None):
@@ -23,6 +26,11 @@ def execute_query(query, params=None):
             dict(zip(columns, row))
             for row in rows
         ]
+    
+    except Exception:
+       logger.exception("Database analytics query failed")
+       raise
+
 
     finally:
         if cursor:

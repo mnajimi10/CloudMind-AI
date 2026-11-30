@@ -1,81 +1,52 @@
 
-from fastapi import FastAPI, HTTPException, Query
+import logging
+from core.config import get_settings
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
+from core.logging_config import setup_logging
+from api.routers import health, costs
 
-from analytics.cost_analytics import (
-    get_total_cost,
-    get_monthly_costs,
-    get_top_resources,
-    get_cost_variations,
-    get_costs_by_environment,
-)
+setup_logging()
 
+logger = logging.getLogger(__name__)
+
+settings = get_settings()
 app = FastAPI(
-    title="CloudMind AI API",
+    title=settings.APP_NAME,
     description="FinOps analytics API for Azure cloud costs.",
-    version="1.0.0",
+    version=settings.APP_VERSION,
+    debug=settings.DEBUG,
 )
 
 
-@app.get("/health", tags=["Health"])
-def health_check():
-    return {
-        "status": "healthy",
-        "application": "CloudMind AI API",
-    }
-
-
-@app.get("/api/v1/costs/total", tags=["Costs"])
-def total_costs():
-    try:
-        return get_total_cost()
-    except Exception:
-        raise HTTPException(
-            status_code=500,
-            detail="Unable to retrieve total cloud costs.",
-        )
-
-
-@app.get("/api/v1/costs/monthly", tags=["Costs"])
-def monthly_costs():
-    try:
-        return get_monthly_costs()
-    except Exception:
-        raise HTTPException(
-            status_code=500,
-            detail="Unable to retrieve monthly costs.",
-        )
-
-
-@app.get("/api/v1/costs/top-resources", tags=["Costs"])
-def top_resources(
-    limit: int = Query(default=10, ge=1, le=100)
+@app.exception_handler(Exception)
+async def global_exception_handler(
+    request: Request,
+    exc: Exception,
 ):
-    try:
-        return get_top_resources(limit=limit)
-    except Exception:
-        raise HTTPException(
-            status_code=500,
-            detail="Unable to retrieve top resources.",
-        )
+    logger.exception(
+        "Unhandled exception on %s %s",
+        request.method,
+        request.url.path,
+    )
+
+    return JSONResponse(
+        status_code=500,
+        content={
+            "error": "INTERNAL_SERVER_ERROR",
+            "message": "An unexpected error occurred.",
+        },
+    )
 
 
-@app.get("/api/v1/costs/variations", tags=["Anomalies"])
-def cost_variations():
-    try:
-        return get_cost_variations()
-    except Exception:
-        raise HTTPException(
-            status_code=500,
-            detail="Unable to retrieve cost variations.",
-        )
+app.include_router(health.router)
+app.include_router(costs.router)
 
 
-@app.get("/api/v1/costs/environments", tags=["Costs"])
-def costs_by_environment():
-    try:
-        return get_costs_by_environment()
-    except Exception:
-        raise HTTPException(
-            status_code=500,
-            detail="Unable to retrieve environment costs.",
-        )
+@app.get("/", tags=["Root"])
+def root():
+    return {
+        "application": "CloudMind AI",
+        "message": "Welcome to CloudMind AI API",
+        "documentation": "/docs",
+    }

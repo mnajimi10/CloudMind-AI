@@ -1,9 +1,16 @@
+*.duckdb
+# Environment files
 .env
+.env.*
+!.env.example
+!.env.development.example
+!.env.testing.example
+!.env.production.example
 
+# Python
 __pycache__/
 *.py[cod]
 .venv/
 
+# Tests
 .pytest_cache/
-
-*.duckdb
