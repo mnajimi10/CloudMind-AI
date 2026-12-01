@@ -5,6 +5,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from core.logging_config import setup_logging
 from api.routers import health, costs
+from api.routers import chat
 
 setup_logging()
 
@@ -41,6 +42,7 @@ async def global_exception_handler(
 
 app.include_router(health.router)
 app.include_router(costs.router)
+app.include_router(chat.router)
 
 
 @app.get("/", tags=["Root"])

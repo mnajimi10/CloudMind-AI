@@ -1,6 +1,6 @@
 
 from pathlib import Path
-
+from rag.generator import RAGGenerator
 from rag.document_loader import DocumentLoader
 from rag.chunker import TextChunker
 from rag.embeddings import TextEmbedder
@@ -29,6 +29,8 @@ class RAGPipeline:
         self.vector_store = VectorStore()
 
         self.retriever = Retriever(self.embedder)
+
+        self.generator = RAGGenerator()
 
     def index_documents(self) -> dict:
 
@@ -62,9 +64,32 @@ class RAGPipeline:
         self,
         query: str,
         top_k: int = 5,
+        min_similarity: float = 0.30,
     ) -> list[dict]:
 
         return self.retriever.search(
             query=query,
             top_k=top_k,
+            min_similarity=min_similarity,
         )
+
+
+    def answer(
+        self,
+        query: str,
+        top_k: int = 5,
+        min_similarity: float = 0.30,
+    ) -> dict:
+
+        retrieved_chunks = self.retrieve(
+            query=query,
+            top_k=top_k,
+            min_similarity=min_similarity,
+        )
+
+        result = self.generator.generate(
+            question=query,
+            retrieved_chunks=retrieved_chunks,
+        )
+
+        return result

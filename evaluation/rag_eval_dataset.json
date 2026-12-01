@@ -1,0 +1,42 @@
+[
+  {
+    "id": "RAG-001",
+    "question": "What are practical ways to optimize Azure cloud costs?",
+    "expected_sources": ["azure_cost_optimization.md"],
+    "expected_keywords": [
+      "cost",
+      "optimization",
+      "resource"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "RAG-002",
+    "question": "Why should Azure resources be tagged?",
+    "expected_sources": ["azure_resource_tagging.md"],
+    "expected_keywords": [
+      "tag",
+      "resource",
+      "organization"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "RAG-003",
+    "question": "How can resource tags help organize cloud resources?",
+    "expected_sources": ["azure_resource_tagging.md"],
+    "expected_keywords": [
+      "tag",
+      "resource",
+      "cost"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "RAG-004",
+    "question": "What was the exact Azure invoice amount on 2026-11-30?",
+    "expected_sources": [],
+    "expected_keywords": [],
+    "answerable": false
+  }
+]

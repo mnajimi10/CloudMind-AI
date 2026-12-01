@@ -1,0 +1,119 @@
+{
+    "total_questions": 4,
+    "average_keyword_recall": 1.0,
+    "source_hit_rate": 1.0,
+    "correct_abstention_rate": 0.0,
+    "results": [
+        {
+            "id": "RAG-001",
+            "question": "What are practical ways to optimize Azure cloud costs?",
+            "answer": "Practical ways to optimize Azure cloud costs include:\n\n1. **Virtual Machine Optimization:**\n   - Identify and right-size virtual machines based on workload requirements.\n   - Stop or deallocate development virtual machines when not needed.\n   - Use reserved instances for predictable long-term workloads.\n   - Review and remove unused disks.\n   - Use appropriate access tiers for storage.\n\n2. **Storage Optimization:**\n   - Use lifecycle management policies to reduce storage costs.\n   - Identify and remove unused storage accounts and disks.\n   - Review data redundancy requirements.\n\n3. **Cost Monitoring:**\n   - Monitor daily and monthly costs.\n   - Create budgets and cost alerts.\n   - Analyze spending by resource group and service.\n   - Investigate significant cost variations.\n   - Use Azure Cost Management to review spending trends.\n\n4. **Governance:**\n   - Define resource naming conventions.\n   - Apply consistent resource tags, including environment, owner, project, cost_center, and application.\n   - Assign resource owners.\n   - Review costs regularly.\n   - Define mandatory tags.\n   - Apply consistent tag names and values.\n   - Validate tags during resource deployment.\n   - Automate tagging policies where possible.\n\nSources:\n1. azure_cost_optimization.md (Reference 1)\n2. azure_cost_optimization.md (Reference 2)\n3. azure_resource_tagging.md (Reference 3)",
+            "sources": [
+                {
+                    "chunk_id": "azure_cost_optimization.md:483beac72747cbcb",
+                    "source": "azure_cost_optimization.md",
+                    "similarity": 0.7901
+                },
+                {
+                    "chunk_id": "azure_cost_optimization.md:3ac6a73c29d5cdb4",
+                    "source": "azure_cost_optimization.md",
+                    "similarity": 0.6374
+                },
+                {
+                    "chunk_id": "azure_resource_tagging.md:55e6c5b8bdf99414",
+                    "source": "azure_resource_tagging.md",
+                    "similarity": 0.556
+                }
+            ],
+            "matched_keywords": [
+                "cost",
+                "optimization",
+                "resource"
+            ],
+            "keyword_recall": 1.0,
+            "source_hit": true,
+            "correct_abstention": false
+        },
+        {
+            "id": "RAG-002",
+            "question": "Why should Azure resources be tagged?",
+            "answer": "Azure resources should be tagged to improve governance, visibility, and cost allocation. Tags help organizations understand resource ownership, business purpose, and cost allocation, which are crucial for financial transparency and identifying spending patterns (Source: azure_resource_tagging.md:55e6c5b8bdf99414).\n\nTags can be used to group cloud costs by environment, project, team, or application, thereby improving financial transparency and helping FinOps teams identify spending patterns (Source: azure_cost_optimization.md:3ac6a73c29d5cdb4).\n\nIn summary, tagging Azure resources is a governance practice that associates metadata with cloud resources, aiding in the management and optimization of cloud costs (Source: azure_resource_tagging.md:55e6c5b8bdf99414).",
+            "sources": [
+                {
+                    "chunk_id": "azure_resource_tagging.md:55e6c5b8bdf99414",
+                    "source": "azure_resource_tagging.md",
+                    "similarity": 0.7617
+                },
+                {
+                    "chunk_id": "azure_cost_optimization.md:3ac6a73c29d5cdb4",
+                    "source": "azure_cost_optimization.md",
+                    "similarity": 0.5629
+                },
+                {
+                    "chunk_id": "azure_cost_optimization.md:483beac72747cbcb",
+                    "source": "azure_cost_optimization.md",
+                    "similarity": 0.4409
+                }
+            ],
+            "matched_keywords": [
+                "tag",
+                "resource",
+                "organization"
+            ],
+            "keyword_recall": 1.0,
+            "source_hit": true,
+            "correct_abstention": false
+        },
+        {
+            "id": "RAG-003",
+            "question": "How can resource tags help organize cloud resources?",
+            "answer": "Resource tags can help organize cloud resources by providing metadata that categorizes and identifies them based on specific attributes such as environment, owner, project, cost center, and application. This categorization helps in understanding the resource ownership, business purpose, and cost allocation. For example, tags can be used to group resources by environment (e.g., production, development, testing), owner (e.g., team or person responsible for the resource), project (e.g., business project associated with the resource), cost center (e.g., financial cost center), and application (e.g., application using the resource).\n\nIn the context of Azure, tags are a governance practice that associates metadata with cloud resources. They help organizations understand resource ownership, business purpose, and cost allocation. By applying consistent tag names and values, organizations can improve financial transparency and identify spending patterns. For instance, using tags like \"environment: production,\" \"owner: John Doe,\" and \"project: ProjectX\" can help in grouping and managing resources related to a specific project or environment.\n\nSource Documents:\n1. azure_resource_tagging.md\n2. azure_cost_optimization.md",
+            "sources": [
+                {
+                    "chunk_id": "azure_resource_tagging.md:55e6c5b8bdf99414",
+                    "source": "azure_resource_tagging.md",
+                    "similarity": 0.757
+                },
+                {
+                    "chunk_id": "azure_cost_optimization.md:3ac6a73c29d5cdb4",
+                    "source": "azure_cost_optimization.md",
+                    "similarity": 0.5502
+                },
+                {
+                    "chunk_id": "azure_cost_optimization.md:483beac72747cbcb",
+                    "source": "azure_cost_optimization.md",
+                    "similarity": 0.3802
+                }
+            ],
+            "matched_keywords": [
+                "tag",
+                "resource",
+                "cost"
+            ],
+            "keyword_recall": 1.0,
+            "source_hit": true,
+            "correct_abstention": false
+        },
+        {
+            "id": "RAG-004",
+            "question": "What was the exact Azure invoice amount on 2026-11-30?",
+            "answer": "The provided context does not contain any information about Azure invoices or specific invoice amounts for any date, including 2026-11-30. Therefore, I cannot answer the question based on the given information.\n\nSources:\n1. azure_cost_optimization.md",
+            "sources": [
+                {
+                    "chunk_id": "azure_cost_optimization.md:483beac72747cbcb",
+                    "source": "azure_cost_optimization.md",
+                    "similarity": 0.366
+                },
+                {
+                    "chunk_id": "azure_cost_optimization.md:3ac6a73c29d5cdb4",
+                    "source": "azure_cost_optimization.md",
+                    "similarity": 0.364
+                }
+            ],
+            "matched_keywords": [],
+            "keyword_recall": null,
+            "source_hit": null,
+            "correct_abstention": false
+        }
+    ]
+}
