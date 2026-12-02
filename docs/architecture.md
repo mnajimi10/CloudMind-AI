@@ -69,3 +69,31 @@ The user submits a question through the chat interface. The RAG pipeline retriev
 ## Deployment
 
 The application is designed to run locally using Docker Compose, with separate services for the frontend, backend, and PostgreSQL database.
+
+
+
+## RAG Workflow
+
+```mermaid
+sequenceDiagram
+    actor User
+    participant UI as React Frontend
+    participant API as FastAPI
+    participant RAG as RAG Pipeline
+    participant DB as Vector Store
+    participant LLM as Ollama
+
+    User->>UI: Submit a question
+    UI->>API: POST /api/v1/chat
+    API->>RAG: Process question
+    RAG->>RAG: Generate query embedding
+    RAG->>DB: Search relevant chunks
+    DB-->>RAG: Retrieved documents
+    RAG->>LLM: Generate contextual answer
+    LLM-->>RAG: Generated response
+    RAG-->>API: Answer and sources
+    API-->>UI: JSON response
+    UI-->>User: Display answer and sources
+```
+
+
