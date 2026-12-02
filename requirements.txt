@@ -1,0 +1,21 @@
+# API
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+
+# Configuration
+pydantic-settings==2.16.3
+python-dotenv==1.2.4
+
+# Database
+pg8000==1.31.6
+pandas==2.2.3
+
+# RAG and embeddings
+sentence-transformers==6.3.0
+
+# LLM communication
+httpx==0.29.0
+
+# Azure integration
+azure-identity==1.27.0
+azure-keyvault-secrets==4.12.0

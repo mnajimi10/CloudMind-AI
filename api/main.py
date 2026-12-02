@@ -6,6 +6,7 @@ from fastapi.responses import JSONResponse
 from core.logging_config import setup_logging
 from api.routers import health, costs
 from api.routers import chat
+from fastapi.middleware.cors import CORSMiddleware
 
 setup_logging()
 
@@ -19,6 +20,16 @@ app = FastAPI(
     debug=settings.DEBUG,
 )
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://localhost:4173",
+    ],
+    allow_credentials=True,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type", "Authorization"],
+)
 
 @app.exception_handler(Exception)
 async def global_exception_handler(

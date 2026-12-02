@@ -7,22 +7,40 @@ class RAGGenerator:
     def __init__(self, llm: OllamaLLM | None = None):
         self.llm = llm or OllamaLLM()
 
-    def build_context(self, retrieved_chunks: list[dict]) -> str:
+    @staticmethod
+    def is_greeting(question: str) -> bool:
+        greetings = {
+            "hello",
+            "hi",
+            "hey",
+            "good morning",
+            "good afternoon",
+            "good evening",
+            "bonjour",
+            "bonsoir",
+            "salut",
+            "coucou",
+        }
 
+        normalized = question.lower().strip()
+        normalized = normalized.rstrip("!.,? ")
+
+        return normalized in greetings
+
+    def build_context(self, retrieved_chunks: list[dict]) -> str:
         context_parts = []
 
         for index, chunk in enumerate(retrieved_chunks, start=1):
-
             context_parts.append(
                 f"""
-    <document_reference id="{index}">
-    Source: {chunk["source"]}
-    Chunk ID: {chunk["chunk_id"]}
+<document_reference id="{index}">
+Source: {chunk["source"]}
+Chunk ID: {chunk["chunk_id"]}
 
-    Content:
-    {chunk["content"]}
-    </document_reference>
-    """
+Content:
+{chunk["content"]}
+</document_reference>
+"""
             )
 
         return "\n\n".join(context_parts)
@@ -36,11 +54,25 @@ class RAGGenerator:
         if not question.strip():
             raise ValueError("Question cannot be empty.")
 
+        # Handle simple greetings without requiring RAG context.
+        if self.is_greeting(question):
+            return {
+                "answer": (
+                    "Hello! I'm CloudMind AI, your cloud FinOps assistant. "
+                    "I can help you analyze Azure costs, optimize resources, "
+                    "and understand cloud infrastructure best practices. "
+                    "What would you like to explore?"
+                ),
+                "sources": [],
+            }
+
         if not retrieved_chunks:
             return {
                 "answer": (
-                    "I could not find relevant information "
-                    "in the knowledge base to answer this question."
+                    "I couldn't find sufficient relevant information "
+                    "in the knowledge base to answer this question reliably. "
+                    "Try asking about Azure cost optimization, virtual machines, "
+                    "storage, resource tagging or cost monitoring."
                 ),
                 "sources": [],
             }

@@ -58,12 +58,21 @@ def evaluate_generation(dataset, rag_pipeline):
 
             # Le RAG doit signaler qu'il ne dispose pas
             # des informations nécessaires.
+            abstention_phrases = [
+                "don't have enough information",
+                "do not have enough information",
+                "cannot answer",
+                "couldn't find sufficient relevant information",
+                "could not find sufficient relevant information",
+                "not enough information",
+                "cannot answer reliably",
+            ]
+
             abstained = (
                 len(sources) == 0
-                and (
-                    "don't have enough information" in answer_lower
-                    or "do not have enough information" in answer_lower
-                    or "cannot answer" in answer_lower
+                and any(
+                    phrase in answer_lower
+                    for phrase in abstention_phrases
                 )
             )
 

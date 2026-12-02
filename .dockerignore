@@ -1,0 +1,28 @@
+@'
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Git and IDE
+.git/
+.vscode/
+.idea/
+
+# Secrets and local configuration
+.env
+.env.*
+
+# Generated files
+reports/*
+*.log
+cloudmind_backup.sql
+'@ | Set-Content -Encoding utf8 .dockerignore

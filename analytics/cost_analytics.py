@@ -79,8 +79,11 @@ def get_top_resources(limit=10):
 
     query = """
         SELECT
+            resource_id,
             resource_name,
+            resource_group,
             service_name,
+            region,
             currency,
             total_cost
         FROM vw_costs_by_resource
@@ -89,7 +92,6 @@ def get_top_resources(limit=10):
     """
 
     return execute_query(query, (limit,))
-
 
 def get_cost_variations():
     """Return services with significant cost increases."""
@@ -101,7 +103,8 @@ def get_cost_variations():
             currency,
             total_cost,
             previous_cost,
-            variation_percentage,
+            (total_cost - previous_cost) AS difference,
+            variation_percentage AS percentage_change,
             cost_status
         FROM vw_monthly_cost_variations
         WHERE cost_status = 'COST_INCREASE'
@@ -109,7 +112,6 @@ def get_cost_variations():
     """
 
     return execute_query(query)
-
 
 def get_costs_by_environment():
     """Return cloud costs grouped by environment."""

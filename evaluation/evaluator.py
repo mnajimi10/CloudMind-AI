@@ -1,3 +1,4 @@
+
 def evaluate_retrieval(
     dataset,
     retriever,
@@ -14,6 +15,8 @@ def evaluate_retrieval(
 
     hits = []
     reciprocal_ranks = []
+    precision_scores = []
+    recall_scores = []
     abstentions = []
     per_question = []
 
@@ -24,22 +27,36 @@ def evaluate_retrieval(
             min_similarity=min_similarity
         )
 
-        retrieved_sources = [
+        # Preserve source order while removing duplicates.
+        retrieved_sources = list(dict.fromkeys(
             result["source"] for result in results
-        ]
+        ))
 
         expected_sources = set(case["expected_sources"])
 
         hit = None
         reciprocal_rank = None
+        precision_at_k = None
+        recall_at_k = None
         abstained = None
 
         if case["answerable"]:
-            hit = bool(
+            relevant_sources = (
                 expected_sources.intersection(retrieved_sources)
             )
 
+            hit = bool(relevant_sources)
             hits.append(hit)
+
+            precision_at_k = (
+                len(relevant_sources) / len(retrieved_sources)
+                if retrieved_sources else 0
+            )
+
+            recall_at_k = (
+                len(relevant_sources) / len(expected_sources)
+                if expected_sources else 0
+            )
 
             first_rank = next(
                 (
@@ -55,6 +72,8 @@ def evaluate_retrieval(
             )
 
             reciprocal_ranks.append(reciprocal_rank)
+            precision_scores.append(precision_at_k)
+            recall_scores.append(recall_at_k)
 
         else:
             abstained = len(results) == 0
@@ -65,6 +84,8 @@ def evaluate_retrieval(
             "question": case["question"],
             "retrieved_sources": retrieved_sources,
             "hit": hit,
+            "precision_at_k": precision_at_k,
+            "recall_at_k": recall_at_k,
             "reciprocal_rank": reciprocal_rank,
             "abstained": abstained
         })
@@ -76,6 +97,16 @@ def evaluate_retrieval(
 
         "hit_rate_at_k": (
             sum(hits) / len(hits) if hits else 0
+        ),
+
+        "precision_at_k": (
+            sum(precision_scores) / len(precision_scores)
+            if precision_scores else 0
+        ),
+
+        "recall_at_k": (
+            sum(recall_scores) / len(recall_scores)
+            if recall_scores else 0
         ),
 
         "mrr": (

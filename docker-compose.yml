@@ -6,9 +6,9 @@ services:
     restart: unless-stopped
 
     environment:
-      POSTGRES_DB: cloudmind
-      POSTGRES_USER: cloudmind_user
-      POSTGRES_PASSWORD: cloudmind_dev_password
+      POSTGRES_DB: ${DB_NAME:-cloudmind}
+      POSTGRES_USER: ${DB_USER:-cloudmind_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD must be set in .env}
 
     ports:
       - "5432:5432"
@@ -17,10 +17,42 @@ services:
       - postgres_data:/var/lib/postgresql/data
 
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U cloudmind_user -d cloudmind"]
+      test:
+        - CMD-SHELL
+        - pg_isready -U ${DB_USER:-cloudmind_user} -d ${DB_NAME:-cloudmind}
       interval: 5s
       timeout: 5s
       retries: 5
 
+  api:
+    image: cloudmind-api:local
+    container_name: cloudmind-api
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      ENVIRONMENT: development
+      DEBUG: "true"
+
+    ports:
+      - "8000:8000"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+  frontend:
+    image: cloudmind-frontend:local
+    container_name: cloudmind-frontend
+    restart: unless-stopped
+
+    ports:
+      - "3000:80"
+
+    depends_on:
+      - api
 volumes:
   postgres_data:
